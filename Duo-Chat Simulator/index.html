@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class="w-full h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duo-Chat Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Custom colors, fonts, shadows and animations used by the classes below -->
+    <style type="text/tailwindcss">
+        @theme {
+            --color-ink: #1d1d1b;
+            --color-paper: #fbf7ef;
+            --color-tomato: #ff5a36;
+            --color-mint: #9fd8c4;
+            --color-yellow: #ffd23f;
+
+            --font-body: "Bricolage Grotesque", sans-serif;
+            --font-title: "Caveat", cursive;
+            --font-mono: "DM Mono", monospace;
+
+            /* stacked shadows = thick edge */
+            --shadow-card:
+                1px 1px 0 var(--color-ink), 2px 2px 0 var(--color-ink), 3px 3px 0 var(--color-ink),
+                4px 4px 0 var(--color-ink), 5px 5px 0 var(--color-ink), 6px 6px 0 var(--color-ink),
+                7px 7px 0 var(--color-ink), 8px 8px 0 var(--color-ink), 9px 9px 0 var(--color-ink),
+                10px 10px 0 var(--color-ink),
+                30px 40px 50px rgba(60, 40, 10, 0.25);
+
+            --animate-card-in: card-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+            --animate-flip-in: flip-in 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+
+            @keyframes card-in {
+                from {
+                    opacity: 0;
+                    transform: rotateX(35deg) rotateY(-15deg) translateY(80px);
+                }
+            }
+
+            @keyframes flip-in {
+                from {
+                    opacity: 0;
+                    transform: rotateX(-80deg) translateY(-10px);
+                }
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="flex items-center justify-center w-full h-full p-[30px] max-[521px]:p-0 overflow-hidden perspective-[1400px] font-body leading-[normal] text-ink bg-[#efe8db] bg-[radial-gradient(#d3c8b2_1.2px,transparent_1.2px)] bg-size-[22px_22px]">
+
+    <div class="flex flex-col w-full max-w-[560px] h-[86vh] overflow-hidden bg-paper border-[3px] border-ink rounded-[22px] shadow-card animate-card-in max-[521px]:h-screen max-[521px]:rounded-none max-[521px]:shadow-none"
+        id="chatApp">
+
+        <!-- Header showing both participants -->
+        <div class="flex items-center justify-between px-5 py-3.5 bg-yellow border-b-[3px] border-ink" id="chatHeader">
+            <div class="flex items-center gap-[7px] py-[5px] pl-[5px] pr-3 bg-white border-2 border-ink rounded-[50px] shadow-[3px_3px_0_var(--color-ink)] font-mono text-[13px] -rotate-3 transition-transform duration-200 ease-[ease] hover:rotate-0 hover:scale-[1.08]"
+                id="p1Tag">
+                <svg class="size-[26px] p-1 border-2 border-ink rounded-full bg-tomato text-white" viewBox="0 0 24 24"
+                    fill="currentColor">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+                </svg>
+                <span>P1</span>
+            </div>
+
+            <h2 class="font-title text-[32px] font-bold leading-none">DM Inbox</h2>
+
+            <div class="flex items-center gap-[7px] py-[5px] pl-[5px] pr-3 bg-white border-2 border-ink rounded-[50px] shadow-[3px_3px_0_var(--color-ink)] font-mono text-[13px] rotate-[2.5deg] transition-transform duration-200 ease-[ease] hover:rotate-0 hover:scale-[1.08]"
+                id="p2Tag">
+                <svg class="size-[26px] p-1 border-2 border-ink rounded-full bg-mint text-ink" viewBox="0 0 24 24"
+                    fill="currentColor">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+                </svg>
+                <span>P2</span>
+            </div>
+        </div>
+
+        <!-- Messages render here via JS -->
+        <div class="flex flex-col flex-1 gap-5 px-[22px] py-6 overflow-y-auto perspective-[800px] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-ink [&::-webkit-scrollbar-thumb]:rounded-[10px]"
+            id="chatMessages">
+        </div>
+
+        <!-- Input bar -->
+        <div class="flex items-center gap-2.5 px-4 pt-3.5 pb-[18px] bg-white border-t-[3px] border-ink">
+            <select id="senderSelect"
+                class="px-2.5 py-[9px] bg-yellow text-ink font-mono text-[13px] border-[2.5px] border-ink rounded-xl outline-none cursor-pointer shadow-[0_5px_0_var(--color-ink)] transition-[translate,box-shadow] duration-100 ease-[ease] hover:-translate-y-0.5 hover:shadow-[0_7px_0_var(--color-ink)] active:translate-y-[5px] active:shadow-[0_0_0_var(--color-ink)]">
+                <option value="none" selected disabled>-Select Person-</option>
+                <option value="P1">P1</option>
+                <option value="P2">P2</option>
+            </select>
+
+            <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off"
+                class="flex-1 min-w-0 px-3.5 py-[11px] text-[15px] text-ink bg-paper border-[2.5px] border-ink rounded-xl shadow-[inset_3px_3px_0_rgba(0,0,0,0.08)] outline-none focus:bg-white placeholder:text-[#a39d90]">
+
+            <button id="sendBtn"
+                class="px-5 py-2.5 bg-tomato text-white font-mono text-[13px] font-medium border-[2.5px] border-ink rounded-xl cursor-pointer shadow-[0_5px_0_var(--color-ink)] transition-[translate,box-shadow] duration-100 ease-[ease] hover:-translate-y-0.5 hover:shadow-[0_7px_0_var(--color-ink)] active:translate-y-[5px] active:shadow-[0_0_0_var(--color-ink)]">Send</button>
+
+            <button id="clearBtn"
+                class="px-4 py-2.5 bg-white text-ink font-mono text-[13px] font-medium border-[2.5px] border-ink rounded-xl cursor-pointer shadow-[0_5px_0_var(--color-ink)] transition-[translate,box-shadow,background-color] duration-100 ease-[ease] hover:bg-yellow hover:-translate-y-0.5 hover:shadow-[0_7px_0_var(--color-ink)] active:translate-y-[5px] active:shadow-[0_0_0_var(--color-ink)]">Clear</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

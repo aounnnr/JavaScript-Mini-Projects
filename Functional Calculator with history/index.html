@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="A desk-style calculator with a printed history tape.">
+    <meta name="theme-color" content="#e7e1d4">
+    <title>Calculator</title>
+
+    <!-- Favicon (inline SVG, no extra file needed) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8590c'/%3E%3Cpath d='M18 26h28M18 38h28' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <!-- Fonts: IBM Plex Sans (labels) + IBM Plex Mono (display & tape) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Reusable styles (so the HTML stays clean and history items only need class names) -->
+    <style type="text/tailwindcss">
+        @layer base {
+            html {
+                font-family: 'IBM Plex Sans', system-ui, sans-serif;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .font-mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+        }
+
+        @layer components {
+            /* ---- Calculator body ---- */
+            .device {
+                @apply bg-[#f4f1ea] border border-[#d6cfc0] rounded-[1.75rem];
+                box-shadow:
+                    inset 0 1px 0 #fff,
+                    0 1px 2px rgb(60 48 30 / 0.10),
+                    0 24px 48px -24px rgb(60 48 30 / 0.45);
+            }
+
+            /* ---- Keypad keys (round, with a physical "press") ---- */
+            .key {
+                @apply aspect-square w-full rounded-full select-none
+                       flex items-center justify-center
+                       text-xl sm:text-[1.35rem] font-medium
+                       transition-[transform,box-shadow,background-color] duration-75
+                       active:translate-y-[3px]
+                       outline-none focus-visible:ring-2 focus-visible:ring-[#e8590c]
+                       focus-visible:ring-offset-2 focus-visible:ring-offset-[#f4f1ea];
+            }
+            .key-num {
+                @apply bg-[#36342f] text-[#f3efe6] hover:bg-[#403d38];
+                box-shadow: 0 3px 0 #1d1c19;
+            }
+            .key-fn {
+                @apply bg-[#d9d3c5] text-[#2b2a27] hover:bg-[#e0dacd];
+                box-shadow: 0 3px 0 #aaa292;
+            }
+            .key-op {
+                @apply bg-[#d9d3c5] text-[#d9480f] text-2xl hover:bg-[#e0dacd];
+                box-shadow: 0 3px 0 #aaa292;
+            }
+            .key-equals {
+                @apply bg-[#e8590c] text-white text-2xl hover:bg-[#f0651a];
+                box-shadow: 0 3px 0 #a63c06;
+            }
+            .key:active { box-shadow: 0 0 0 transparent; }
+
+            /* ---- History tape entry (create these with JS) ---- */
+            .history-item {
+                @apply w-full text-right px-5 py-3 font-mono
+                       border-b border-dashed border-[#ddd5c4]
+                       hover:bg-[#f7f1e3] transition-colors
+                       outline-none focus-visible:bg-[#f7f1e3] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#e8590c];
+                animation: print-in 0.2s ease-out;
+            }
+            .history-expression {
+                @apply text-[0.8rem] text-[#8a8274] truncate;
+            }
+            .history-result {
+                @apply mt-0.5 text-lg font-medium text-[#2b2a27] truncate;
+            }
+        }
+
+        @layer utilities {
+            .no-scrollbar { scrollbar-width: none; }
+            .no-scrollbar::-webkit-scrollbar { display: none; }
+
+            .scroll-thin { scrollbar-width: thin; scrollbar-color: #d6cfc0 transparent; }
+            .scroll-thin::-webkit-scrollbar { width: 6px; }
+            .scroll-thin::-webkit-scrollbar-thumb { background: #d6cfc0; border-radius: 9999px; }
+
+            /* Torn paper edge at the bottom of the tape */
+            .torn-edge {
+                height: 8px;
+                background:
+                    linear-gradient(135deg, #fffdf7 50%, transparent 50%) 0 0 / 12px 8px repeat-x,
+                    linear-gradient(-135deg, #fffdf7 50%, transparent 50%) 0 0 / 12px 8px repeat-x;
+            }
+        }
+
+        @keyframes print-in {
+            from { opacity: 0; transform: translateY(-4px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-[#e7e1d4] text-[#2b2a27] antialiased flex items-start sm:items-center justify-center px-4 py-6 sm:p-8">
+
+    <!-- ===================== MAIN WRAPPER (calculator + history; stacked on mobile, side by side on tablet/desktop) ===================== -->
+    <main id="app" class="w-full max-w-[22rem] md:max-w-[46rem] flex flex-col md:flex-row gap-6 md:gap-8">
+
+        <!-- ===================== CALCULATOR ===================== -->
+        <section id="calculator" aria-label="Calculator" class="device w-full md:w-[22rem] shrink-0 p-4 sm:p-5">
+
+            <!-- Top strip: name + little solar panel -->
+            <header class="flex items-center justify-between px-1 mb-3">
+                <h1 class="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#8a8274]">Calculator</h1>
+                <div aria-hidden="true" class="flex h-4 w-20 overflow-hidden rounded-[3px] border border-[#1d1c19] bg-[#3a2f28]">
+                    <span class="flex-1 border-r border-[#1d1c19]/70"></span>
+                    <span class="flex-1 border-r border-[#1d1c19]/70"></span>
+                    <span class="flex-1 border-r border-[#1d1c19]/70"></span>
+                    <span class="flex-1"></span>
+                </div>
+            </header>
+
+            <!-- Dark bezel around the screen -->
+            <div class="rounded-2xl bg-[#2b2a27] p-2 mb-5">
+
+                <!-- ========== DISPLAY AREA (LCD screen) ========== -->
+                <div id="display" class="rounded-[0.6rem] bg-[#c4c9b1] px-4 pt-4 pb-2 text-right font-mono text-[#1f231a] shadow-[inset_0_2px_6px_rgba(0,0,0,0.28)]">
+
+                    <!-- TARGET: #expression -> shows the expression being typed / previous calculation (small, top line) -->
+                    <div id="expression" class="h-5 text-sm text-[#555b48] whitespace-nowrap overflow-x-auto no-scrollbar"></div>
+
+                    <!-- TARGET: #result -> shows the current number / final answer (big, bottom line) -->
+                    <output id="result" aria-live="polite" class="block text-[2.6rem] sm:text-5xl leading-tight tracking-tight whitespace-nowrap overflow-x-auto no-scrollbar">0</output>
+                </div>
+            </div>
+
+            <!-- ========== BUTTONS GRID ==========
+                 Every button has:
+                   - a unique id (e.g. #btn-7, #btn-add)
+                   - a data-value attribute with what it represents
+                   - a hook class: .num-btn (numbers & dot), .op-btn (operators), .action-btn (clear/delete/sign/equals)
+                     (.key / .key-num / .key-fn / .key-op / .key-equals are only for styling)
+                 TARGET: #buttons -> the whole keypad container
+            -->
+            <div id="buttons" class="grid grid-cols-4 gap-2.5 sm:gap-3 px-0.5 pb-1">
+
+                <!-- ROW 1: Clear, Delete, Percent, Divide -->
+                <!-- TARGET: #btn-clear -> clears everything (AC) -->
+                <button type="button" id="btn-clear" data-value="clear" aria-label="All clear" class="action-btn key key-fn !text-base font-semibold">AC</button>
+                <!-- TARGET: #btn-delete -> deletes last character (backspace) -->
+                <button type="button" id="btn-delete" data-value="delete" aria-label="Delete" class="action-btn key key-fn">
+                    <svg class="pointer-events-none h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z" />
+                        <path d="m17 9-6 6M11 9l6 6" />
+                    </svg>
+                </button>
+                <!-- TARGET: #btn-percent -> percent operator -->
+                <button type="button" id="btn-percent" data-value="%" aria-label="Percent" class="op-btn key key-fn">%</button>
+                <!-- TARGET: #btn-divide -> division operator -->
+                <button type="button" id="btn-divide" data-value="/" aria-label="Divide" class="op-btn key key-op">÷</button>
+
+                <!-- ROW 2: 7, 8, 9, Multiply -->
+                <!-- TARGET: #btn-7 / #btn-8 / #btn-9 -> number buttons -->
+                <button type="button" id="btn-7" data-value="7" class="num-btn key key-num">7</button>
+                <button type="button" id="btn-8" data-value="8" class="num-btn key key-num">8</button>
+                <button type="button" id="btn-9" data-value="9" class="num-btn key key-num">9</button>
+                <!-- TARGET: #btn-multiply -> multiplication operator -->
+                <button type="button" id="btn-multiply" data-value="*" aria-label="Multiply" class="op-btn key key-op">×</button>
+
+                <!-- ROW 3: 4, 5, 6, Subtract -->
+                <!-- TARGET: #btn-4 / #btn-5 / #btn-6 -> number buttons -->
+                <button type="button" id="btn-4" data-value="4" class="num-btn key key-num">4</button>
+                <button type="button" id="btn-5" data-value="5" class="num-btn key key-num">5</button>
+                <button type="button" id="btn-6" data-value="6" class="num-btn key key-num">6</button>
+                <!-- TARGET: #btn-subtract -> subtraction operator -->
+                <button type="button" id="btn-subtract" data-value="-" aria-label="Subtract" class="op-btn key key-op">−</button>
+
+                <!-- ROW 4: 1, 2, 3, Add -->
+                <!-- TARGET: #btn-1 / #btn-2 / #btn-3 -> number buttons -->
+                <button type="button" id="btn-1" data-value="1" class="num-btn key key-num">1</button>
+                <button type="button" id="btn-2" data-value="2" class="num-btn key key-num">2</button>
+                <button type="button" id="btn-3" data-value="3" class="num-btn key key-num">3</button>
+                <!-- TARGET: #btn-add -> addition operator -->
+                <button type="button" id="btn-add" data-value="+" aria-label="Add" class="op-btn key key-op">+</button>
+
+                <!-- ROW 5: +/-, 0, Decimal, Equals -->
+                <!-- TARGET: #btn-sign -> toggles positive / negative -->
+                <button type="button" id="btn-sign" data-value="sign" aria-label="Toggle sign" class="action-btn key key-num">±</button>
+                <!-- TARGET: #btn-0 -> number zero -->
+                <button type="button" id="btn-0" data-value="0" class="num-btn key key-num">0</button>
+                <!-- TARGET: #btn-decimal -> decimal point -->
+                <button type="button" id="btn-decimal" data-value="." aria-label="Decimal point" class="num-btn key key-num">.</button>
+                <!-- TARGET: #btn-equals -> calculates the result (and should add an entry to history) -->
+                <button type="button" id="btn-equals" data-value="=" aria-label="Equals" class="action-btn key key-equals">=</button>
+            </div>
+        </section>
+
+        <!-- ===================== HISTORY (paper tape) ===================== -->
+        <!-- TARGET: #history -> the whole history panel.
+             On tablet/desktop it matches the calculator's height and the list scrolls inside it. -->
+        <aside id="history" aria-label="Calculation history" class="relative w-full md:flex-1">
+            <div class="flex flex-col max-h-[24rem] md:max-h-none md:absolute md:inset-0">
+
+                <!-- The paper -->
+                <div class="flex flex-col min-h-0 flex-1 bg-[#fffdf7] rounded-t-md shadow-[0_1px_2px_rgba(60,48,30,0.12),0_12px_24px_-16px_rgba(60,48,30,0.4)]">
+
+                    <!-- Tape header -->
+                    <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-[#2b2a27]">
+                        <h2 class="text-[0.7rem] font-semibold uppercase tracking-[0.2em]">History</h2>
+
+                        <!-- TARGET: #btn-clear-history -> clears all history entries -->
+                        <button type="button" id="btn-clear-history" class="font-mono text-xs text-[#8a8274] underline decoration-dotted underline-offset-4 hover:text-[#d9480f] transition-colors rounded outline-none focus-visible:ring-2 focus-visible:ring-[#e8590c]">
+                            clear
+                        </button>
+                    </div>
+
+                    <!-- TARGET: #history-empty -> empty state. Add class "hidden" when history has items, remove it when empty -->
+                    <p id="history-empty" class="px-5 py-10 text-center font-mono text-xs text-[#a39b8c]">
+                        Your calculations will appear here.
+                    </p>
+
+                    <!-- TARGET: #history-list -> the <ul> where you add history items -->
+                    <ul id="history-list" class="flex-1 min-h-0 overflow-y-auto scroll-thin">
+
+                        <!--
+                            HISTORY ITEM TEMPLATE (create one of these per calculation and add it to #history-list)
+                            All the styling comes from the class names:
+
+                            <li>
+                                <button type="button" class="history-item" data-expression="12 + 7" data-result="19">
+                                    <div class="history-expression">12 + 7 =</div>
+                                    <div class="history-result">19</div>
+                                </button>
+                            </li>
+
+                            TARGET: .history-item       -> one history entry (a button)
+                            TARGET: .history-expression -> the expression text inside an entry
+                            TARGET: .history-result     -> the answer text inside an entry
+                        -->
+
+                    </ul>
+                </div>
+
+                <!-- Torn paper edge (decoration) -->
+                <div aria-hidden="true" class="torn-edge shrink-0"></div>
+            </div>
+        </aside>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
