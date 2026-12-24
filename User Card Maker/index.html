@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonial Cards</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px 20px;
+        }
+
+        #container {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* Form Styling */
+
+        #form {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto 35px;
+            padding: 25px;
+            background: #252525;
+            border: 1px solid #3b3b3b;
+            border-radius: 12px;
+        }
+
+        #form h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        #form label {
+            display: block;
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 8px;
+        }
+
+        #form div {
+            margin-bottom: 18px;
+        }
+
+        #form input:not([type="submit"]) {
+            width: 100%;
+            padding: 12px;
+            background: #383838;
+            color: white;
+            border: 1px solid #484848;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        #form input:focus {
+            border-color: #888;
+        }
+
+        #btn {
+            width: 100%;
+            padding: 12px;
+            background: #333;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        #btn:hover {
+            background: #505050;
+        }
+
+        /* Cards Container */
+
+        #cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        /* Individual Card */
+
+        .card {
+            width: 100%;
+            min-width: 0;
+            background: #252525;
+            border: 1px solid #3b3b3b;
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #777;
+        }
+
+        .card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #555;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .card h4 {
+            font-size: 13px;
+            font-weight: normal;
+            color: #aaa;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #555;
+            margin-bottom: 15px;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            #form {
+                padding: 20px;
+            }
+
+            #cards {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 12px;
+            }
+
+            .card {
+                padding: 20px 12px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            #cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="container">
+
+        <form action="" id="form">
+
+            <h2 style="text-align:center; margin-bottom:25px;">
+                Add User
+            </h2>
+
+            <label for="name">Name</label>
+            <div class="name">
+                <input type="text" id="name" placeholder="Enter your name" required>
+            </div>
+
+            <label for="email">Email</label>
+            <div class="e-mail">
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+
+            <label for="age">Age</label>
+            <div class="age">
+                <input type="number" id="age" placeholder="Enter your age" required>
+            </div>
+
+            <label for="abt">About Yourself</label>
+            <div class="abt-yourself">
+                <input type="text" id="abt" placeholder="Write something about yourself" required>
+            </div>
+
+            <label for="imgpic">Profile Picture Link</label>
+            <div class="profilepic">
+                <input type="text" id="pfp" placeholder="Your Profile Picture Link" required>
+            </div>
+
+            <input type="submit" id="btn" value="Submit">
+
+        </form>
+
+        <!-- Dynamic Cards Will Appear Here -->
+
+        <div id="cards">
+
+
+
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
