@@ -1,14 +1,18 @@
-fetch("https://randomuser.me/api/")
-.then(function(data){
-    return data.json();
-})
-.then(function(newData){
-    console.log(newData.results[0]);
-    let pfp = document.querySelector(".avatar").src = newData.results[0].picture.medium;
-    let name = document.querySelector(".name").textContent = (newData.results[0].name.first) + " " + (newData.results[0].name.last);
-    let username = document.querySelector(".username").textContent = newData.results[0].login.username;
-    let email = document.querySelector(".email").textContent = newData.results[0].email;
-})
-.catch(function(err){
-    console.error("Something Went Wrong");
-})
+function getUser() {
+    fetch("https://randomuser.me/api/")
+        .then(data => data.json())
+        .then(newData => {
+            let user = newData.results[0];
+
+            document.querySelector(".avatar").src = user.picture.medium;
+            document.querySelector(".name").textContent =
+                `${user.name.first} ${user.name.last}`;
+            document.querySelector(".username").textContent = user.login.username;
+            document.querySelector(".email").textContent = user.email;
+        })
+        .catch(err => console.error("Something went wrong:", err));
+}
+
+getUser();
+
+document.querySelector(".btnn").addEventListener("click", getUser);

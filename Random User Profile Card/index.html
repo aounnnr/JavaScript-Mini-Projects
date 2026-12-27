@@ -1,137 +1,156 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>User Profile Card</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Card</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f1f5f9;
-    font-family: Arial, sans-serif;
-}
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+        }
 
-.card {
-    width: 340px;
-    padding: 30px;
-    background: #fff;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-    text-align: center;
-}
+        .card {
+            width: 340px;
+            padding: 30px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
 
-.avatar {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid #e0e7ff;
-}
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #e0e7ff;
+        }
 
-.name {
-    margin-top: 15px;
-    font-size: 22px;
-    color: #111827;
-}
+        .name {
+            margin-top: 15px;
+            font-size: 22px;
+            color: #111827;
+        }
 
-.username {
-    margin-top: 6px;
-    font-size: 14px;
-    color: #6b7280;
-}
+        .username {
+            margin-top: 6px;
+            font-size: 14px;
+            color: #6b7280;
+        }
 
-.status {
-    display: inline-block;
-    margin-top: 14px;
-    padding: 6px 14px;
-    border-radius: 20px;
-    background: #dcfce7;
-    color: #15803d;
-    font-size: 12px;
-    font-weight: bold;
-}
+        .status {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: #dcfce7;
+            color: #15803d;
+            font-size: 12px;
+            font-weight: bold;
+        }
 
-.email {
-    margin: 20px 0;
-    color: #6b7280;
-    font-size: 14px;
-    line-height: 1.6;
-}
+        .email {
+            margin: 20px 0;
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.6;
+        }
 
-.actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-}
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
 
-button {
-    flex: 1;
-    padding: 12px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
+        button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
 
-.follow {
-    background: #4f46e5;
-    color: white;
-    border: none;
-}
+        .follow {
+            background: #4f46e5;
+            color: white;
+            border: none;
+        }
 
-.follow:hover {
-    background: #4338ca;
-}
+        .follow:hover {
+            background: #4338ca;
+        }
 
-.message {
-    background: white;
-    color: #374151;
-    border: 1px solid #d1d5db;
-}
+        .message {
+            background: white;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
 
-.message:hover {
-    background: #f9fafb;
-}
-</style>
+        .message:hover {
+            background: #f9fafb;
+        }
+
+        .btnn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 20px;
+        }
+
+        .btnn:hover {
+            background: #4338ca;
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="card">
+    <div class="card">
 
-    <img
-        src=""
-        alt="User Avatar"
-        class="avatar"
-    >
+        <img src="" alt="User Avatar" class="avatar">
 
-    <h2 class="name"></h2>
-    <p class="username"></p>
+        <h2 class="name"></h2>
+        <p class="username"></p>
 
-    <span class="status">● Active</span>
+        <span class="status">● Active</span>
 
-    <p class="email">
+        <p class="email">
 
-    </p>
+        </p>
 
-    <div class="actions">
-        <button class="follow">Follow</button>
-        <button class="message">Message</button>
+        <div class="actions">
+            <button class="follow">Follow</button>
+            <button class="message">Message</button>
+        </div>
+
+        <div class="btn">
+            <button class="btnn">Refresh Now</button>
+        </div>
+
     </div>
-
-</div>
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
+
 </html>
