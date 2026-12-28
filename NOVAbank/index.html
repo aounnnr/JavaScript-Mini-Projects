@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="NOVA Bank - Experience smarter, simpler and more convenient digital banking.">
+
+    <title>NOVA Bank | Modern Digital Banking</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <header class="header" id="header">
+
+        <nav class="navbar container" id="navbar">
+
+            <a href="#home" class="logo" id="logo">
+                <span>NOVA<span class="logo-light">BANK</span></span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#banking" class="nav-link">Banking</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+
+            </ul>
+
+            <div class="nav-actions" hidden>
+
+                <button class="btn btn-outline" id="loginBtn">
+                    Log in
+                </button>
+
+                <button class="btn btn-primary" id="registerBtn">
+                    Open an account ↗
+                </button>
+
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="hero section-padding" id="home">
+
+            <div class="container hero-grid">
+
+                <div class="hero-content">
+<h1>
+                        Your money.
+                        <span>Your future.</span>
+                        <span class="heading-accent">Your freedom.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Take control of your finances with smarter banking.
+                        Experience seamless payments, effortless savings
+                        and complete financial freedom.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a href="#banking" class="btn btn-primary btn-large" id="heroGetStarted">
+                            Get started ↗
+                        </a>
+
+                        <a href="#services" class="btn btn-text">
+                            Explore services →
+                        </a>
+
+                    </div>
+
+                    <div class="hero-trust">
+<div>
+                            <strong>Banking made better.</strong>
+                            <p>Built around your financial life.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="hero-decoration decoration-one"></div>
+                    <div class="hero-decoration decoration-two"></div>
+
+                    <div class="bank-card" id="bankCard">
+
+                        <div class="card-top">
+
+                            <div class="card-brand">
+                                NOVA
+                            </div>
+
+                            <span class="card-type">PREMIUM</span>
+
+                        </div>
+
+                        <div class="card-chip">
+                            <div></div>
+                            <div></div>
+                        </div>
+
+                        <div class="card-number">
+                            •••• &nbsp; •••• &nbsp; •••• &nbsp; 4829
+                        </div>
+
+                        <div class="card-bottom">
+
+                            <div>
+                                <small>CARD HOLDER</small>
+                                <strong>YOUR NAME</strong>
+                            </div>
+
+                            <div>
+                                <small>EXPIRES</small>
+                                <strong>12/29</strong>
+                            </div>
+
+                            <div class="card-network">VISA</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floating-card balance-card">
+
+                        <div class="floating-card-header">
+                            <span>Available balance</span>
+                            <span>↗</span>
+                        </div>
+
+                        <h3 id="heroBalance"></h3>
+
+                        <span class="balance-status">
+                            Account overview
+                        </span>
+
+                    </div>
+
+                    <div class="floating-card transaction-card">
+
+                        <div class="transaction-icon">↙</div>
+
+                        <div>
+                            <strong>Payment received</strong>
+                            <span>Just now</span>
+                        </div>
+
+                        <strong class="transaction-amount"></strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="trust-strip">
+
+            <div class="container trust-strip-content">
+
+                <p>MADE FOR THE WAY YOU LIVE</p>
+
+                <div class="trust-items">
+                    <span>Secure banking</span>
+                    <span>Easy payments</span>
+                    <span>Smart savings</span>
+                    <span>Digital first</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="services section-padding" id="services">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">OUR SERVICES</span>
+
+                        <h2>
+                            Everything you need.
+                            <span>All in one place.</span>
+                        </h2>
+                    </div>
+
+                    <p>
+                        Banking should work around your life,
+                        not the other way around.
+                    </p>
+
+                </div>
+
+                <div class="services-grid">
+
+                    <article class="service-card">
+
+                        <h3>Personal Banking</h3>
+
+                        <p>
+                            Manage your everyday finances with
+                            flexible accounts designed for you.
+                        </p>
+
+                        <a href="#banking" class="service-link">
+                            Explore service →
+                        </a>
+
+                    </article>
+
+                    <article class="service-card featured-service">
+
+                        <h3>Smart Payments</h3>
+
+                        <p>
+                            Send and receive money with simple,
+                            fast and convenient payment solutions.
+                        </p>
+
+                        <a href="#banking" class="service-link">
+                            Explore service →
+                        </a>
+
+                    </article>
+
+                    <article class="service-card">
+
+                        <h3>Savings Accounts</h3>
+
+                        <p>
+                            Build better financial habits and
+                            make your savings work towards your goals.
+                        </p>
+
+                        <a href="#banking" class="service-link">
+                            Explore service →
+                        </a>
+
+                    </article>
+
+                    <article class="service-card">
+
+                        <h3>Digital Cards</h3>
+
+                        <p>
+                            Enjoy convenient card management
+                            and secure digital payment experiences.
+                        </p>
+
+                        <a href="#banking" class="service-link">
+                            Explore service →
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="banking-section section-padding" id="banking">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">BANKING OPERATIONS</span>
+
+                        <h2>
+                            Manage your
+                            <span>money easily.</span>
+                        </h2>
+                    </div>
+
+                    <p>
+                        Check your balance and manage your deposits
+                        and withdrawals from one convenient place.
+                    </p>
+
+                </div>
+
+                <div class="banking-grid">
+
+                    <div class="operation-card balance-operation">
+
+                        <div class="operation-header">
+
+                            <span>Available balance</span>
+
+                            <span class="operation-icon">◈</span>
+
+                        </div>
+
+                        <h2 id="currentBalance"></h2>
+
+                        <p>Available account funds</p>
+
+                        <button
+                            class="btn btn-light operation-btn"
+                            id="checkBalanceBtn"
+                            type="button"
+                        >
+                            Check balance ↗
+                        </button>
+
+                    </div>
+
+                    <div class="operation-card">
+
+                        <div class="operation-icon deposit-icon">↓</div>
+
+                        <h3>Deposit money</h3>
+
+                        <p>Add funds to your account.</p>
+
+                        <form id="depositForm">
+
+                            <label for="depositAmount">
+                                Deposit amount
+                            </label>
+
+                            <div class="amount-input">
+
+                                <span>$</span>
+
+                                <input
+                                    type="number"
+                                    id="depositAmount"
+                                    name="depositAmount"
+                                    placeholder="Enter amount"
+                                    min="0.01"
+                                    step="0.01"
+                                    required
+                                >
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary operation-btn"
+                                id="depositBtn"
+                            >
+                                Deposit money ↗
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <div class="operation-card">
+
+                        <div class="operation-icon withdraw-icon">↑</div>
+
+                        <h3>Withdraw money</h3>
+
+                        <p>Withdraw funds from your account.</p>
+
+                        <form id="withdrawForm">
+
+                            <label for="withdrawAmount">
+                                Withdrawal amount
+                            </label>
+
+                            <div class="amount-input">
+
+                                <span>$</span>
+
+                                <input
+                                    type="number"
+                                    id="withdrawAmount"
+                                    name="withdrawAmount"
+                                    placeholder="Enter amount"
+                                    min="0.01"
+                                    step="0.01"
+                                    required
+                                >
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary operation-btn"
+                                id="withdrawBtn"
+                            >
+                                Withdraw money ↗
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="operation-message"
+                    id="operationMessage"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+            </div>
+
+        </section>
+
+        <section class="features section-padding" id="features">
+
+            <div class="container">
+
+                <div class="section-heading centered">
+
+                    <span class="eyebrow">WHY NOVA BANK</span>
+
+                    <h2>
+                        Banking that puts
+                        <span>you first.</span>
+                    </h2>
+
+                    <p>
+                        Everything we build is designed to make
+                        your financial life simpler and more secure.
+                    </p>
+
+                </div>
+
+                <div class="features-grid">
+
+                    <article class="feature-item">
+
+                        <img class="feature-image" src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=85" alt="Secure online banking" loading="eager" decoding="async" onerror='this.onerror=null;this.src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA5MDAgNTAwJz48cmVjdCB3aWR0aD0nOTAwJyBoZWlnaHQ9JzUwMCcgZmlsbD0nI2VhZjVlZCcvPjxjaXJjbGUgY3g9JzQ1MCcgY3k9JzI1MCcgcj0nMTU1JyBmaWxsPScjZDZmNWRmJy8+PHBhdGggZD0nTTQ1MCAxMTUgNTY1IDE2MHY5NWMwIDc4LTQ5IDEyOS0xMTUgMTY1LTY2LTM2LTExNS04Ny0xMTUtMTY1di05NXonIGZpbGw9JyMxMDJiMjcnLz48cGF0aCBkPSdtMzk1IDI1NSAzOCAzOCA3OC04NScgZmlsbD0nbm9uZScgc3Ryb2tlPScjZDZmNWRmJyBzdHJva2Utd2lkdGg9JzIwJyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnLz48L3N2Zz4=";'>
+
+                        <h3>Security first</h3>
+
+                        <p>
+                            Security-focused banking experiences
+                            designed to help protect your account.
+                        </p>
+
+                    </article>
+
+                    <article class="feature-item">
+
+                        <img class="feature-image" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85" alt="Making a digital payment" loading="eager" decoding="async" onerror='this.onerror=null;this.src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA5MDAgNTAwJz48cmVjdCB3aWR0aD0nOTAwJyBoZWlnaHQ9JzUwMCcgZmlsbD0nI2VhZjVlZCcvPjxyZWN0IHg9JzI2MCcgeT0nMTE1JyB3aWR0aD0nMzgwJyBoZWlnaHQ9JzI3MCcgcng9JzI4JyBmaWxsPScjMTAyYjI3Jy8+PHJlY3QgeD0nMzAwJyB5PScxNjUnIHdpZHRoPSczMDAnIGhlaWdodD0nNDInIHJ4PSc4JyBmaWxsPScjZDZmNWRmJy8+PHBhdGggZD0nTTMzMCAyODVoMTIwbS00NS00NSA0NSA0NS00NSA0NScgZmlsbD0nbm9uZScgc3Ryb2tlPScjZDZmNWRmJyBzdHJva2Utd2lkdGg9JzE4JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnLz48Y2lyY2xlIGN4PSc1NjUnIGN5PSczMDAnIHI9JzM1JyBmaWxsPScjNmQ5ZDgyJy8+PC9zdmc+";'>
+
+                        <h3>Fast transactions</h3>
+
+                        <p>
+                            Enjoy a streamlined experience for
+                            your everyday financial activities.
+                        </p>
+
+                    </article>
+
+                    <article class="feature-item">
+
+                        <img class="feature-image" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85" alt="Accessing banking on a smartphone" loading="eager" decoding="async" onerror='this.onerror=null;this.src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA5MDAgNTAwJz48cmVjdCB3aWR0aD0nOTAwJyBoZWlnaHQ9JzUwMCcgZmlsbD0nI2VhZjVlZCcvPjxyZWN0IHg9JzM1MCcgeT0nNTUnIHdpZHRoPScyMDAnIGhlaWdodD0nMzkwJyByeD0nMzInIGZpbGw9JyMxMDJiMjcnLz48cmVjdCB4PSczNjcnIHk9JzkyJyB3aWR0aD0nMTY2JyBoZWlnaHQ9JzMxMCcgcng9JzE0JyBmaWxsPScjZDZmNWRmJy8+PGNpcmNsZSBjeD0nNDUwJyBjeT0nMzY1JyByPScxOCcgZmlsbD0nIzZkOWQ4MicvPjxwYXRoIGQ9J000MDUgMjM1aDkwbS05MCA0Mmg2NW0tNjUgNDJoNzgnIHN0cm9rZT0nIzEwMmIyNycgc3Ryb2tlLXdpZHRoPScxMycgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PC9zdmc+";'>
+
+                        <h3>Always accessible</h3>
+
+                        <p>
+                            Access your banking interface
+                            whenever and wherever you need it.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="cta-section section-padding" id="about">
+
+            <div class="container">
+
+                <div class="cta-box">
+
+                    <div class="cta-content">
+
+                        <span class="eyebrow">
+                            A BETTER WAY TO BANK
+                        </span>
+
+                        <h2>
+                            Your next chapter starts
+                            with smarter banking.
+                        </h2>
+
+                        <p>
+                            Make your money work smarter.
+                            Experience banking designed for your future.
+                        </p>
+
+                        <button
+                            class="btn btn-light btn-large"
+                            id="ctaRegisterBtn"
+                            type="button"
+                            hidden
+                        >
+                            Open your account ↗
+                        </button>
+
+                    </div>
+
+                    <div class="cta-decoration">N</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer" id="footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <a href="#home" class="logo">
+                                <span>NOVA<span class="logo-light">BANK</span></span>
+                    </a>
+
+                    <p>
+                        Making banking simpler, smarter
+                        and more accessible for everyone.
+                    </p>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h4>Explore</h4>
+
+                    <a href="#home">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#features">Features</a>
+                    <a href="#about">About us</a>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h4>Banking</h4>
+
+                    <a href="#banking">Personal accounts</a>
+                    <a href="#banking">Deposits</a>
+                    <a href="#banking">Withdrawals</a>
+                    <a href="#banking">Balance</a>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h4>Support</h4>
+
+                    <a href="#footer">Help center</a>
+                    <a href="#footer">Contact us</a>
+                    <a href="#footer">Privacy policy</a>
+                    <a href="#footer">Terms & conditions</a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>© 2026 NOVA Bank. All rights reserved.</p>
+
+                <p>Banking made simple. Banking made better.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
